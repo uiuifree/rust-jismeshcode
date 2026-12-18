@@ -35,8 +35,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: 1.85.0
-      - name: Run tests
-        run: cargo test --all-features
+      # MSRV はライブラリのビルドで確かめる（dev-dependencies の criterion は 1.86 以上が要る）
+      - name: Build
+        run: cargo build --all-features
 
   fmt:
     name: Rustfmt
